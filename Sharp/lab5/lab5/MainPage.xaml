@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="lab5.MainPage"
+             BackgroundColor="#F4F6F9">
+
+    <!-- Корневая сетка страницы по схеме C -->
+    <Grid RowDefinitions="Auto, *" Margin="15" RowSpacing="10">
+
+        <!-- 1) Шапка в рамке Border во всю ширину (Схема C) -->
+        <Border Grid.Row="0" Stroke="#CBD5E1" StrokeThickness="1" BackgroundColor="White" Padding="12">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8" />
+            </Border.StrokeShape>
+            <Grid ColumnDefinitions="Auto, *, Auto" ColumnSpacing="15" VerticalOptions="Center">
+
+                <!-- Картинка со значком поверх через AbsoluteLayout -->
+                <AbsoluteLayout Grid.Column="0" WidthRequest="70" HeightRequest="60">
+                    <BoxView Color="#0284C7" CornerRadius="8"
+                             AbsoluteLayout.LayoutBounds="0, 0, 70, 60"
+                             AbsoluteLayout.LayoutFlags="None" />
+                    <Label Text="⚓" FontSize="26" TextColor="White"
+                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center"
+                           AbsoluteLayout.LayoutBounds="0.5, 0.4, 35, 35"
+                           AbsoluteLayout.LayoutFlags="PositionProportional" />
+                    <!-- Накладываемый бейдж -->
+                    <Border BackgroundColor="#E11D48" Padding="3,1"
+                            StrokeThickness="0"
+                            AbsoluteLayout.LayoutBounds="1, 0, Auto, Auto"
+                            AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="4" />
+                        </Border.StrokeShape>
+                        <Label Text="HOTEL" FontSize="8" TextColor="White" FontAttributes="Bold" />
+                    </Border>
+                </AbsoluteLayout>
+
+                <!-- Название и адрес -->
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                    <Label Text="Гостиница «Причал»" FontSize="20" FontAttributes="Bold" TextColor="#0F172A" />
+                    <Label Text="г. Санкт-Петербург, Набережная реки Мойки, д. 24" FontSize="12" TextColor="#64748B" />
+                </VerticalStackLayout>
+
+                <!-- Рейтинг -->
+                <HorizontalStackLayout Grid.Column="2" VerticalOptions="Center" Spacing="5">
+                    <Label Text="★ 4.9" FontSize="16" FontAttributes="Bold" TextColor="#D97706" />
+                    <Label Text="(240+ отзывов)" FontSize="12" TextColor="#64748B" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Основная область: Слева форма (400px), Справа разделы и вкладки -->
+        <Grid Grid.Row="1" ColumnDefinitions="380, *" ColumnSpacing="15">
+
+            <!-- 6) Форма бронирования (слева под шапкой) -->
+            <Border Grid.Column="0" Stroke="#CBD5E1" StrokeThickness="1" BackgroundColor="White" Padding="15">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Бронирование номера" FontSize="16" FontAttributes="Bold" TextColor="#0F172A" Margin="0,0,0,4" />
+
+                    <!-- Сетка полей ввода (два столбца) -->
+                    <Grid ColumnDefinitions="130, *" RowDefinitions="Auto, Auto, Auto, Auto, Auto" RowSpacing="8" ColumnSpacing="5">
+
+                        <!-- ФИО гостя (Entry) -->
+                        <Label Grid.Row="0" Grid.Column="0" Text="ФИО гостя:" VerticalOptions="Center" FontSize="13" />
+                        <Entry x:Name="GuestNameEntry" Grid.Row="0" Grid.Column="1" Placeholder="Введите имя" HeightRequest="38" FontSize="13" />
+
+                        <!-- Дата заезда (DatePicker) -->
+                        <Label Grid.Row="1" Grid.Column="0" Text="Дата заезда:" VerticalOptions="Center" FontSize="13" />
+                        <DatePicker x:Name="CheckInDatePicker" Grid.Row="1" Grid.Column="1" HeightRequest="38" FontSize="13" />
+
+                        <!-- Количество суток (Stepper) -->
+                        <Label Grid.Row="2" Grid.Column="0" Text="Суток проживания:" VerticalOptions="Center" FontSize="13" />
+                        <HorizontalStackLayout Grid.Row="2" Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                            <Stepper x:Name="DaysStepper" Minimum="1" Maximum="30" Value="1" Increment="1" ValueChanged="DaysStepper_ValueChanged" />
+                            <Label x:Name="DaysCountLabel" Text="1" FontAttributes="Bold" VerticalOptions="Center" FontSize="14" />
+                        </HorizontalStackLayout>
+
+                        <!-- Завтрак (Switch) -->
+                        <Label Grid.Row="3" Grid.Column="0" Text="Включить завтрак:" VerticalOptions="Center" FontSize="13" />
+                        <Switch x:Name="BreakfastSwitch" Grid.Row="3" Grid.Column="1" HorizontalOptions="Start" />
+
+                        <!-- Тип размещения (Группа RadioButton) -->
+                        <Label Grid.Row="4" Grid.Column="0" Text="Размещение:" VerticalOptions="Center" FontSize="13" />
+                        <HorizontalStackLayout Grid.Row="4" Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                            <RadioButton x:Name="SingleRoomRadio" Content="1 гость" GroupName="GuestsGroup" IsChecked="True" FontSize="12" />
+                            <RadioButton x:Name="DoubleRoomRadio" Content="2 гостя" GroupName="GuestsGroup" FontSize="12" />
+                        </HorizontalStackLayout>
+                    </Grid>
+
+                    <!-- Кнопка бронирования -->
+                    <Button x:Name="BookButton" Text="Забронировать" BackgroundColor="#0284C7" TextColor="White" 
+                            CornerRadius="6" HeightRequest="38" Margin="0,6,0,0" Clicked="BookButton_Clicked" />
+
+                    <!-- Подпись "Отправлено: N" -->
+                    <Label x:Name="SentCountLabel" Text="Отправлено: 0" FontAttributes="Bold" HorizontalOptions="Center" FontSize="13" TextColor="#334155" />
+
+                    <!-- Информационное окно для сообщений (вместо DisplayAlert) -->
+                    <Border Stroke="#E2E8F0" StrokeThickness="1" BackgroundColor="#F8FAFC" Padding="8" HeightRequest="130">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6" />
+                        </Border.StrokeShape>
+                        <Label x:Name="FormResultLabel" Text="Заполните поля и нажмите «Забронировать»." FontSize="11" TextColor="#475569" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Правая часть: Вкладки и три переключаемых раздела -->
+            <Grid Grid.Column="1" RowDefinitions="Auto, *" RowSpacing="10">
+
+                <!-- 2) Вкладки (три RadioButton) -->
+                <HorizontalStackLayout Grid.Row="0" Spacing="20">
+                    <RadioButton x:Name="TabRoomsRadio" Content="Каталог номеров" GroupName="Tabs" IsChecked="True"
+                                 CheckedChanged="TabRadio_CheckedChanged" FontAttributes="Bold" />
+                    <RadioButton x:Name="TabServicesRadio" Content="Услуги отеля" GroupName="Tabs"
+                                 CheckedChanged="TabRadio_CheckedChanged" FontAttributes="Bold" />
+                    <RadioButton x:Name="TabAboutRadio" Content="О нас" GroupName="Tabs"
+                                 CheckedChanged="TabRadio_CheckedChanged" FontAttributes="Bold" />
+                </HorizontalStackLayout>
+
+                <!-- Область разделов -->
+                <Grid Grid.Row="1">
+
+                    <!-- 3) Первый раздел: 3 карточки в Grid (3 столбца), FlexLayout, контекстное меню, подсказки -->
+                    <VerticalStackLayout x:Name="Section1" Spacing="10" IsVisible="True">
+                        <Label Text="Популярные номера (нажмите ПКМ на карточку для вызова меню):" FontSize="13" TextColor="#64748B" />
+
+                        <Grid ColumnDefinitions="*, *, *" ColumnSpacing="10" HeightRequest="390">
+                            <!-- Карточка 1 -->
+                            <Border Stroke="#CBD5E1" StrokeThickness="1" BackgroundColor="White" Padding="10">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8" />
+                                </Border.StrokeShape>
+                                <ToolTipProperties.Text>Карточка номера: Стандарт</ToolTipProperties.Text>
+                                <FlyoutBase.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Выбрать данный номер" Clicked="ContextAction_Clicked" />
+                                        <MenuFlyoutItem Text="Информация об удобствах" Clicked="ContextAction_Clicked" />
+                                    </MenuFlyout>
+                                </FlyoutBase.ContextFlyout>
+                                <VerticalStackLayout Spacing="6">
+                                    <BoxView Color="#E2E8F0" HeightRequest="90" CornerRadius="6" />
+                                    <Label Text="Стандарт Эконом" FontSize="14" FontAttributes="Bold" />
+                                    <Label Text="2 800 ₽ / сутки" TextColor="#0284C7" FontSize="13" FontAttributes="Bold" />
+                                    <Label Text="Удобства:" FontSize="11" TextColor="#64748B" />
+                                    <!-- Теги в FlexLayout с переносом -->
+                                    <FlexLayout Wrap="Wrap" AlignItems="Center">
+                                        <Border BackgroundColor="#E0F2FE" Padding="5,2" Margin="0,2,4,2" StrokeThickness="0">
+                                            <Label Text="Wi-Fi" FontSize="10" TextColor="#0369A1" />
+                                        </Border>
+                                        <Border BackgroundColor="#E0F2FE" Padding="5,2" Margin="0,2,4,2" StrokeThickness="0">
+                                            <Label Text="Душ" FontSize="10" TextColor="#0369A1" />
+                                        </Border>
+                                        <Border BackgroundColor="#E0F2FE" Padding="5,2" Margin="0,2,4,2" StrokeThickness="0">
+                                            <Label Text="ТВ" FontSize="10" TextColor="#0369A1" />
+                                        </Border>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <!-- Карточка 2 -->
+                            <Border Grid.Column="1" Stroke="#CBD5E1" StrokeThickness="1" BackgroundColor="White" Padding="10">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8" />
+                                </Border.StrokeShape>
+                                <ToolTipProperties.Text>Карточка номера: Комфорт</ToolTipProperties.Text>
+                                <FlyoutBase.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Выбрать данный номер" Clicked="ContextAction_Clicked" />
+                                        <MenuFlyoutItem Text="Информация об удобствах" Clicked="ContextAction_Clicked" />
+                                    </MenuFlyout>
+                                </FlyoutBase.ContextFlyout>
+                                <VerticalStackLayout Spacing="6">
+                                    <BoxView Color="#E2E8F0" HeightRequest="90" CornerRadius="6" />
+                                    <Label Text="Комфорт с видом" FontSize="14" FontAttributes="Bold" />
+                                    <Label Text="4 500 ₽ / сутки" TextColor="#0284C7" FontSize="13" FontAttributes="Bold" />
+                                    <Label Text="Удобства:" FontSize="11" TextColor="#64748B" />
+                                    <FlexLayout Wrap="Wrap" AlignItems="Center">
+                                        <Border BackgroundColor="#E0F2FE" Padding="5,2" Margin="0,2,4,2" StrokeThickness="0">
+                                            <Label Text="Вид на реку" FontSize="10" TextColor="#0369A1" />
+                                        </Border>
+                                        <Border BackgroundColor="#E0F2FE" Padding="5,2" Margin="0,2,4,2" StrokeThickness="0">
+                                            <Label Text="Кондиционер" FontSize="10" TextColor="#0369A1" />
+                                        </Border>
+                                        <Border BackgroundColor="#E0F2FE" Padding="5,2" Margin="0,2,4,2" StrokeThickness="0">
+                                            <Label Text="Сейф" FontSize="10" TextColor="#0369A1" />
+                                        </Border>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <!-- Карточка 3 -->
+                            <Border Grid.Column="2" Stroke="#CBD5E1" StrokeThickness="1" BackgroundColor="White" Padding="10">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8" />
+                                </Border.StrokeShape>
+                                <ToolTipProperties.Text>Карточка номера: Люкс</ToolTipProperties.Text>
+                                <FlyoutBase.ContextFlyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Выбрать данный номер" Clicked="ContextAction_Clicked" />
+                                        <MenuFlyoutItem Text="Информация об удобствах" Clicked="ContextAction_Clicked" />
+                                    </MenuFlyout>
+                                </FlyoutBase.ContextFlyout>
+                                <VerticalStackLayout Spacing="6">
+                                    <BoxView Color="#E2E8F0" HeightRequest="90" CornerRadius="6" />
+                                    <Label Text="Люкс Панорамный" FontSize="14" FontAttributes="Bold" />
+                                    <Label Text="7 900 ₽ / сутки" TextColor="#0284C7" FontSize="13" FontAttributes="Bold" />
+                                    <Label Text="Удобства:" FontSize="11" TextColor="#64748B" />
+                                    <FlexLayout Wrap="Wrap" AlignItems="Center">
+                                        <Border BackgroundColor="#E0F2FE" Padding="5,2" Margin="0,2,4,2" StrokeThickness="0">
+                                            <Label Text="Джакузи" FontSize="10" TextColor="#0369A1" />
+                                        </Border>
+                                        <Border BackgroundColor="#E0F2FE" Padding="5,2" Margin="0,2,4,2" StrokeThickness="0">
+                                            <Label Text="Мини-бар" FontSize="10" TextColor="#0369A1" />
+                                        </Border>
+                                        <Border BackgroundColor="#E0F2FE" Padding="5,2" Margin="0,2,4,2" StrokeThickness="0">
+                                            <Label Text="Балкон" FontSize="10" TextColor="#0369A1" />
+                                        </Border>
+                                    </FlexLayout>
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- 4) Второй раздел: SearchBar, Picker с Picker.Items, CollectionView с x:Array, метки выбора -->
+                    <VerticalStackLayout x:Name="Section2" Spacing="10" IsVisible="False">
+                        <!-- Поисковая строка -->
+                        <SearchBar x:Name="CatalogSearchBar" Placeholder="Поиск по дополнительным услугам..." HeightRequest="38" />
+
+                        <!-- Выпадающий список категорий -->
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Label Text="Категория услуг:" VerticalOptions="Center" FontSize="13" FontAttributes="Bold" />
+                            <Picker x:Name="CategoryPicker" Title="Выберите категорию" WidthRequest="250" SelectedIndexChanged="CategoryPicker_SelectedIndexChanged">
+                                <Picker.Items>
+                                    <x:String>Питание и ресторан</x:String>
+                                    <x:String>SPA и оздоровление</x:String>
+                                    <x:String>Трансфер и экскурсии</x:String>
+                                </Picker.Items>
+                            </Picker>
+                            <Label x:Name="PickerValueLabel" Text="Категория: не выбрано" VerticalOptions="Center" FontSize="13" TextColor="#0284C7" />
+                        </HorizontalStackLayout>
+
+                        <!-- Список услуг через CollectionView и x:Array -->
+                        <Border Stroke="#CBD5E1" StrokeThickness="1" BackgroundColor="White" Padding="8" HeightRequest="220">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6" />
+                            </Border.StrokeShape>
+                            <CollectionView x:Name="ServicesCollectionView" SelectionMode="Single" SelectionChanged="ServicesCollectionView_SelectionChanged">
+                                <CollectionView.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Шведский стол (завтрак) — 600 ₽</x:String>
+                                        <x:String>Ужин от шеф-повара в номер — 1 500 ₽</x:String>
+                                        <x:String>Посещение сауны и бассейна (2 часа) — 1 200 ₽</x:String>
+                                        <x:String>Трансфер из аэропорта / вокзала — 900 ₽</x:String>
+                                        <x:String>Экскурсия на катере по каналам — 1 800 ₽</x:String>
+                                        <x:String>Аренда конференц-зала (1 час) — 2 000 ₽</x:String>
+                                    </x:Array>
+                                </CollectionView.ItemsSource>
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Padding="8,6">
+                                            <Label Text="{Binding .}" FontSize="13" TextColor="#1E293B" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </Border>
+
+                        <!-- Подпись под списком -->
+                        <Label x:Name="CollectionSelectedLabel" Text="Выбрано: ничего не выбрано" FontSize="13" FontAttributes="Bold" TextColor="#0F172A" />
+                    </VerticalStackLayout>
+
+                    <!-- 5) Третий раздел («О нас»): текст, разделитель BoxView, Slider, Editor, фигуры Shapes -->
+                    <VerticalStackLayout x:Name="Section3" Spacing="8" IsVisible="False">
+                        <Label Text="Гостиница «Причал» — уютный отдых на самом берегу." FontSize="15" FontAttributes="Bold" TextColor="#0F172A" />
+                        <Label Text="Мы находимся в историческом центре города: Санкт-Петербург, Набережная р. Мойки, 24." FontSize="12" TextColor="#475569" />
+
+                        <!-- Разделитель BoxView -->
+                        <BoxView HeightRequest="1" Color="#CBD5E1" HorizontalOptions="FillAndExpand" Margin="0,4" />
+
+                        <!-- Фигуры варианта 11 (Shapes) -->
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Label Text="Статус работы:" VerticalOptions="Center" FontSize="12" />
+                            <!-- Эллипс-индикатор -->
+                            <Ellipse WidthRequest="12" HeightRequest="12" Fill="#10B981" VerticalOptions="Center" />
+                            <Label Text="Открыто круглосуточно" FontSize="12" TextColor="#10B981" VerticalOptions="Center" />
+                            <!-- Декоративный прямоугольник -->
+                            <Rectangle WidthRequest="30" HeightRequest="8" RadiusX="3" RadiusY="3" Fill="#38BDF8" VerticalOptions="Center" Margin="15,0,0,0" />
+                            <Label Text="Служба консьержа 24/7" FontSize="12" TextColor="#64748B" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+
+                        <!-- Элементы ввода для раздела «О нас»: Slider и Editor -->
+                        <Grid ColumnDefinitions="160, *" RowDefinitions="Auto, Auto" RowSpacing="10" Margin="0,6,0,0">
+                            <!-- Slider -->
+                            <Label Grid.Row="0" Grid.Column="0" Text="Оценка отеля гостем:" VerticalOptions="Center" FontSize="13" />
+                            <HorizontalStackLayout Grid.Row="0" Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                                <Slider x:Name="RatingSlider" Minimum="1" Maximum="10" Value="10" WidthRequest="250" ValueChanged="RatingSlider_ValueChanged" />
+                                <Label x:Name="RatingValueLabel" Text="10 / 10" FontAttributes="Bold" FontSize="13" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+
+                            <!-- Editor -->
+                            <Label Grid.Row="1" Grid.Column="0" Text="Отзыв / пожелание:" VerticalOptions="Start" FontSize="13" Margin="0,5,0,0" />
+                            <Editor x:Name="FeedbackEditor" Grid.Row="1" Grid.Column="1" Placeholder="Напишите пару слов о вашем пребывании..." HeightRequest="90" FontSize="12" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
