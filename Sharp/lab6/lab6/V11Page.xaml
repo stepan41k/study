@@ -1,0 +1,269 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:lab6"
+             xmlns:models="clr-namespace:lab6.Models"
+             xmlns:viewmodels="clr-namespace:lab6.ViewModels"
+             xmlns:converters="clr-namespace:lab6.Converters"
+             x:Class="lab6.V11Page"
+             x:DataType="viewmodels:V11ViewModel"
+             BackgroundColor="#FFFFFF">
+
+    <ContentPage.Resources>
+        <converters:BoolTextConverter x:Key="BoolText" />
+        <converters:BoolColorConverter x:Key="BoolColor" />
+    </ContentPage.Resources>
+
+    <!-- Схема C: корневая сетка -->
+    <Grid RowDefinitions="Auto, *" Margin="15" RowSpacing="12">
+
+        <!-- 1. Шапка в рамке Border во всю ширину (без привязок) -->
+        <Border Grid.Row="0" Stroke="#CFD8DC" StrokeThickness="1" BackgroundColor="White" Padding="12">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="6" />
+            </Border.StrokeShape>
+            <Grid ColumnDefinitions="Auto, *" ColumnSpacing="20" VerticalOptions="Center">
+                <AbsoluteLayout Grid.Column="0" WidthRequest="180" HeightRequest="90">
+                    <Image Source="v11_header.png" Aspect="AspectFill"
+                           AbsoluteLayout.LayoutBounds="0, 0, 180, 90"
+                           AbsoluteLayout.LayoutFlags="None" />
+                    <Border BackgroundColor="#C62828" Padding="6,2" StrokeThickness="0"
+                            AbsoluteLayout.LayoutBounds="1, 0, 90, 22"
+                            AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <ToolTipProperties.Text>Номера с видом на море – 4 и 5 этажи</ToolTipProperties.Text>
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="3" />
+                        </Border.StrokeShape>
+                        <Label Text="Вид на море" FontSize="11" TextColor="White" FontAttributes="Bold"
+                               HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                    </Border>
+                </AbsoluteLayout>
+
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                    <Label Text="Гостиница «Причал»" FontSize="20" FontAttributes="Bold" TextColor="#1A202C" />
+                    <Label Text="Приморский бульвар, 9 · 120 номеров" FontSize="12" TextColor="#718096" />
+                    <Label Text="★ 4,8" FontSize="14" FontAttributes="Bold" TextColor="#F9A825" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Основная область: Слева форма, справа вкладки и разделы -->
+        <Grid Grid.Row="1" ColumnDefinitions="320, *" ColumnSpacing="15">
+
+            <!-- 6. Форма «Бронь» -->
+            <Border Grid.Column="0" Stroke="#CFD8DC" StrokeThickness="1" BackgroundColor="White" Padding="12">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="6" />
+                </Border.StrokeShape>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Бронь" FontSize="16" FontAttributes="Bold" TextColor="#1A202C" Margin="0,0,0,2" />
+
+                    <Grid ColumnDefinitions="90, *" RowDefinitions="Auto, Auto, Auto, Auto, Auto" RowSpacing="8">
+
+                        <!-- 7. Гость -->
+                        <Label Grid.Row="0" Grid.Column="0" Text="Гость" VerticalOptions="Center" FontSize="12" TextColor="#4A5568" />
+                        <Entry Grid.Row="0" Grid.Column="1" Text="{Binding Name}" Placeholder="Фамилия и имя" MaxLength="40" HeightRequest="36" FontSize="12" />
+
+                        <!-- 8. Дата заезда -->
+                        <Label Grid.Row="1" Grid.Column="0" Text="Дата заезда" VerticalOptions="Center" FontSize="12" TextColor="#4A5568" />
+                        <DatePicker Grid.Row="1" Grid.Column="1" Date="{Binding FormDate}" MinimumDate="{Binding Today}" Format="dd.MM.yyyy" HeightRequest="36" FontSize="12" />
+
+                        <!-- 9. Ночей -->
+                        <Label Grid.Row="2" Grid.Column="0" Text="Ночей" VerticalOptions="Center" FontSize="12" TextColor="#4A5568" />
+                        <HorizontalStackLayout Grid.Row="2" Grid.Column="1" Spacing="8" VerticalOptions="Center">
+                            <Stepper Minimum="1" Maximum="14" Value="{Binding FormCount}" />
+                            <Label Text="{Binding FormCount, StringFormat='{0:F0}'}" FontAttributes="Bold" VerticalOptions="Center" FontSize="13" />
+                        </HorizontalStackLayout>
+
+                        <!-- 10. Завтрак -->
+                        <Label Grid.Row="3" Grid.Column="0" Text="Завтрак" VerticalOptions="Center" FontSize="12" TextColor="#4A5568" />
+                        <Switch IsToggled="{Binding FormFlag}" Grid.Row="3" Grid.Column="1" HorizontalOptions="Start" />
+
+                        <!-- 11. Кровать -->
+                        <Label Grid.Row="4" Grid.Column="0" Text="Кровать" VerticalOptions="Start" FontSize="12" TextColor="#4A5568" Margin="0,4,0,0" />
+                        <VerticalStackLayout Grid.Row="4" Grid.Column="1" Spacing="2"
+                                             RadioButtonGroup.GroupName="FormOption"
+                                             RadioButtonGroup.SelectedValue="{Binding FormOption}">
+                            <RadioButton Content="Двуспальная" Value="Двуспальная" FontSize="12" />
+                            <RadioButton Content="Две раздельные" Value="Две раздельные" FontSize="12" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- 12. Кнопка и итог -->
+                    <Button Text="Забронировать" Command="{Binding SubmitCommand}" BackgroundColor="#2979FF" TextColor="White" 
+                            HeightRequest="36" CornerRadius="4" Margin="0,4,0,0" />
+
+                    <Label Text="{Binding SentText}" FontSize="12" HorizontalOptions="Center" TextColor="#718096" />
+
+                    <Border Stroke="#E2E8F0" StrokeThickness="1" BackgroundColor="#F8FAFC" Padding="8" HeightRequest="80">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="4" />
+                        </Border.StrokeShape>
+                        <Label Text="{Binding ResultText}" FontSize="11" TextColor="#4A5568" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Правая часть: Вкладки и 3 раздела -->
+            <Grid Grid.Column="1" RowDefinitions="Auto, *" RowSpacing="10">
+
+                <!-- 2. Вкладки: Tab1, Tab2, Tab3 -->
+                <HorizontalStackLayout Grid.Row="0" Spacing="20">
+                    <RadioButton x:Name="Tab1" Content="Отель" GroupName="Tabs" IsChecked="True" FontSize="13" FontAttributes="Bold" />
+                    <RadioButton x:Name="Tab2" Content="Номера" GroupName="Tabs" FontSize="13" FontAttributes="Bold" />
+                    <RadioButton x:Name="Tab3" Content="Услуги" GroupName="Tabs" FontSize="13" FontAttributes="Bold" />
+                </HorizontalStackLayout>
+
+                <!-- Контейнер разделов -->
+                <Grid Grid.Row="1">
+
+                    <!-- ================= РАЗДЕЛ 1: «Отель» ================= -->
+                    <VerticalStackLayout Spacing="10" IsVisible="{Binding Source={x:Reference Tab1}, Path=IsChecked, x:DataType=RadioButton}">
+
+                        <!-- 3. Карточки через CollectionView -->
+                        <CollectionView ItemsSource="{Binding Featured}" ItemsLayout="HorizontalList" HeightRequest="172">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:Room">
+                                    <Border Padding="8" Stroke="#CFD8DC" Margin="0,0,10,0" WidthRequest="230">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="10" />
+                                        </Border.StrokeShape>
+                                        <FlyoutBase.ContextFlyout>
+                                            <MenuFlyout>
+                                                <MenuFlyoutItem Text="В избранное" Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:V11ViewModel}}, Path=FavoriteCommand, x:DataType=viewmodels:V11ViewModel}" />
+                                            </MenuFlyout>
+                                        </FlyoutBase.ContextFlyout>
+                                        <VerticalStackLayout Spacing="4">
+                                            <Image Source="{Binding Photo}" HeightRequest="100" Aspect="AspectFill" />
+                                            <Label Text="{Binding Type}" FontAttributes="Bold" />
+                                            <Label Text="{Binding Capacity, StringFormat='Гостей: {0}'}" TextColor="#546E7A" FontSize="13" />
+                                        </VerticalStackLayout>
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                        <!-- 4. Теги через FlexLayout + BindableLayout -->
+                        <FlexLayout Wrap="Wrap" AlignItems="Start" BindableLayout.ItemsSource="{Binding Tags}">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="x:String">
+                                    <Border Margin="0,0,6,6" Padding="10,4" Stroke="#B0BEC5">
+                                        <Border.StrokeShape>
+                                            <RoundRectangle CornerRadius="14" />
+                                        </Border.StrokeShape>
+                                        <Label Text="{Binding .}" FontSize="11" />
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+
+                        <!-- 5. Статус и столбики через BindableLayout -->
+                        <Border Stroke="#CFD8DC" StrokeThickness="1" BackgroundColor="White" Padding="12">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6" />
+                            </Border.StrokeShape>
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="{Binding FavoriteText}" FontSize="12" FontAttributes="Bold" TextColor="#1A202C" />
+
+                                <Line X1="0" Y1="0" X2="450" Y2="0" Stroke="#CFD8DC" StrokeDashArray="4,4" HeightRequest="2" />
+
+                                <Grid ColumnDefinitions="Auto, *" VerticalOptions="Center">
+                                    <!-- Листинг 5: Столбики -->
+                                    <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="End" BindableLayout.ItemsSource="{Binding Bars}">
+                                        <BindableLayout.ItemTemplate>
+                                            <DataTemplate x:DataType="models:BarItem">
+                                                <VerticalStackLayout VerticalOptions="End" Spacing="2">
+                                                    <Rectangle Fill="#00838F" WidthRequest="34" HeightRequest="{Binding Height}" RadiusX="3" RadiusY="3">
+                                                        <Rectangle.GestureRecognizers>
+                                                            <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodels:V11ViewModel}}, Path=BarCommand, x:DataType=viewmodels:V11ViewModel}"
+                                                                                  CommandParameter="{Binding .}" />
+                                                        </Rectangle.GestureRecognizers>
+                                                    </Rectangle>
+                                                    <Label Text="{Binding Day}" FontSize="12" HorizontalOptions="Center" />
+                                                </VerticalStackLayout>
+                                            </DataTemplate>
+                                        </BindableLayout.ItemTemplate>
+                                    </HorizontalStackLayout>
+
+                                    <Label Grid.Column="1" Text="{Binding ShapeText}" FontSize="11" TextColor="#718096" VerticalOptions="Center" Margin="15,0,0,0" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <!-- ================= РАЗДЕЛ 2: «Номера» ================= -->
+                    <VerticalStackLayout Spacing="10" IsVisible="{Binding Source={x:Reference Tab2}, Path=IsChecked, x:DataType=RadioButton}">
+
+                        <!-- 13. Гостей (Picker) -->
+                        <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                            <Label Text="Гостей" VerticalOptions="Center" FontSize="12" TextColor="#4A5568" />
+                            <Picker Title="Не выбрано" ItemsSource="{Binding PickerOptions}" SelectedItem="{Binding PickerChoice}" WidthRequest="220" />
+                        </HorizontalStackLayout>
+
+                        <!-- 14. Каталог номеров CollectionView -->
+                        <Border Stroke="#CFD8DC" StrokeThickness="1" BackgroundColor="White" Padding="6" HeightRequest="230">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6" />
+                            </Border.StrokeShape>
+                            <CollectionView ItemsSource="{Binding Items}" SelectionMode="Single" SelectedItem="{Binding Selected}">
+                                <CollectionView.EmptyView>
+                                    <Label Text="Ничего не найдено" HorizontalOptions="Center" VerticalOptions="Center" FontSize="13" TextColor="#A0AEC0" />
+                                </CollectionView.EmptyView>
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Room">
+                                        <Grid ColumnDefinitions="Auto, *, Auto" Padding="6,5" ColumnSpacing="12">
+                                            <Image Grid.Column="0" Source="{Binding Photo}" WidthRequest="50" HeightRequest="35" Aspect="AspectFill" />
+                                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                                <Label Text="{Binding Type}" FontAttributes="Bold" FontSize="12" />
+                                                <HorizontalStackLayout Spacing="8">
+                                                    <Label Text="{Binding Capacity, StringFormat='Гостей: {0}'}" FontSize="11" TextColor="#718096" />
+                                                    <Label Text="{Binding Area, StringFormat='{0} м²'}" FontSize="11" TextColor="#718096" />
+                                                </HorizontalStackLayout>
+                                            </VerticalStackLayout>
+
+                                            <!-- Листинг 6: Признак «вид на море» через конвертеры -->
+                                            <Label Grid.Column="2" 
+                                                   Text="{Binding SeaView, Converter={StaticResource BoolText}}"
+                                                   TextColor="{Binding SeaView, Converter={StaticResource BoolColor}}"
+                                                   FontAttributes="Bold"
+                                                   VerticalOptions="Center" />
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                            </CollectionView>
+                        </Border>
+
+                        <Label Text="{Binding SelectedText}" FontSize="12" TextColor="#718096" />
+                    </VerticalStackLayout>
+
+                    <!-- ================= РАЗДЕЛ 3: «Услуги» ================= -->
+                    <VerticalStackLayout Spacing="8" IsVisible="{Binding Source={x:Reference Tab3}, Path=IsChecked, x:DataType=RadioButton}">
+
+                        <!-- 15. Описание с размером от ползунка FontSlider -->
+                        <Label Text="Пять минут пешком до пляжа." 
+                               FontSize="{Binding Source={x:Reference FontSlider}, Path=Value}" 
+                               FontAttributes="Bold" TextColor="#1A202C" />
+                        <Label Text="Приморский бульвар, 9 · 120 номеров" FontSize="12" TextColor="#718096" />
+
+                        <BoxView HeightRequest="1" Color="#CFD8DC" HorizontalOptions="Fill" Margin="0,4" />
+
+                        <!-- 16. Slider «Размер текста» -->
+                        <Grid ColumnDefinitions="120, 240, Auto" ColumnSpacing="10" VerticalOptions="Center">
+                            <Label Grid.Column="0" Text="Размер текста:" VerticalOptions="Center" FontSize="12" TextColor="#4A5568" />
+                            <Slider x:Name="FontSlider" Grid.Column="1" Minimum="12" Maximum="24" Value="16" />
+                            <Label Grid.Column="2" Text="{Binding Source={x:Reference FontSlider}, Path=Value, StringFormat='{0:F0}'}" FontSize="12" FontAttributes="Bold" VerticalOptions="Center" />
+                        </Grid>
+
+                        <!-- 17. Отзыв (Editor) и подсчет символов -->
+                        <VerticalStackLayout Spacing="4" Margin="0,4,0,0">
+                            <Label Text="Отзыв:" FontSize="12" TextColor="#4A5568" />
+                            <Editor Text="{Binding Review}" MaxLength="200" HeightRequest="56" FontSize="12" />
+                            <Label Text="{Binding ReviewCount}" FontSize="11" TextColor="#A0AEC0" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
