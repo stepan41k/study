@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">24dp</dimen>
+    <dimen name="section_spacing">24dp</dimen>
+    <dimen name="summary_padding">16dp</dimen>
+    <dimen name="button_min_height">48dp</dimen>
+    <dimen name="meter_text_size">14sp</dimen>
+</resources>

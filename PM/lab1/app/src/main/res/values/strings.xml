@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Подписка</string>
+    <string name="screen_config_title">Настройка подписки</string>
+    <string name="screen_confirm_title">Подтверждение</string>
+
+    <string name="label_tariff">Тарифный план</string>
+    <string name="label_term">Период оплаты</string>
+    <string name="label_users">Пользователи</string>
+    <string name="label_storage">Дополнительное хранилище</string>
+    <string name="label_preview">Наглядный расчёт</string>
+
+    <string name="plan_basic">Базовый</string>
+    <string name="plan_standard">Стандарт</string>
+    <string name="plan_premium">Премиум</string>
+    <string name="plan_option">%1$s · %2$s ₽/мес\nдо %3$d польз. · %4$d ГБ</string>
+
+    <string name="term_monthly">Помесячно</string>
+    <string name="term_yearly">Год</string>
+    <string name="term_yearly_discount">Год · −%1$d%%</string>
+    <string name="term_with_discount">%1$s (скидка %2$d%%)</string>
+
+    <string name="storage_none">Без доп. хранилища</string>
+    <string name="storage_50">+50 ГБ</string>
+    <string name="storage_200">+200 ГБ</string>
+    <string name="storage_1tb">+1 ТБ</string>
+    <string name="storage_option_price">%1$s · %2$s ₽/мес</string>
+    <string name="storage_gb">%1$d ГБ</string>
+
+    <string name="users_count">%1$d из %2$d</string>
+    <string name="users_extra_hint">Доп. место: %1$s ₽/мес</string>
+    <string name="users_extra_hint_none">Все места включены в тариф</string>
+    <string name="decrease_users">Уменьшить число пользователей</string>
+    <string name="increase_users">Увеличить число пользователей</string>
+    <string name="minus_symbol" translatable="false">−</string>
+    <string name="plus_symbol" translatable="false">+</string>
+
+    <string name="total_month">%1$s ₽/мес</string>
+    <string name="total_year">%1$s ₽/год</string>
+    <string name="savings_hint">Годовая оплата выгоднее на %1$s ₽</string>
+    <string name="savings_hint_monthly">При годовой оплате экономия %1$s ₽</string>
+    <string name="price_with_currency">%1$s ₽</string>
+    <string name="order_button">Оформить</string>
+
+    <string name="confirm_note">Проверьте параметры подписки. После подтверждения данные вернутся в конфигуратор.</string>
+    <string name="confirm_plan">Тариф</string>
+    <string name="confirm_term">Период</string>
+    <string name="confirm_users">Пользователи</string>
+    <string name="confirm_storage">Хранилище</string>
+    <string name="confirm_monthly">Стоимость в месяц</string>
+    <string name="confirm_annual">Стоимость за год</string>
+    <string name="confirm_savings">Экономия за год</string>
+    <string name="confirm_total">Итого</string>
+    <string name="confirm_button">Подтвердить оформление</string>
+    <string name="back">Назад</string>
+
+    <string name="order_confirmed">Подписка №%1$d оформлена</string>
+    <string name="order_canceled">Оформление отменено</string>
+    <string name="undo">Отменить</string>
+
+    <string name="meter_fill_label">Заполнение тарифа</string>
+    <string name="meter_savings_label">Экономия при годовой оплате</string>
+    <string name="meter_months_label">12 месяцев</string>
+    <string name="meter_year_label">Год</string>
+    <string name="meter_per_month">&#160;₽/мес</string>
+    <string name="meter_per_year">&#160;₽/год</string>
+    <string name="meter_savings_value">%1$s ₽ (%2$d%%)</string>
+    <string name="meter_details">%1$d из %2$d мест · %3$s</string>
+    <string name="meter_description">Заполнение тарифа %1$d%%. Экономия при годовой оплате %2$s рублей</string>
+</resources>

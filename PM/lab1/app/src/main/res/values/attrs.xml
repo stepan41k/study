@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="TariffMeterView">
+        <attr name="tmFillLabel" format="string" />
+        <attr name="tmSavingsLabel" format="string" />
+        <attr name="tmTextSize" format="dimension" />
+    </declare-styleable>
+</resources>
