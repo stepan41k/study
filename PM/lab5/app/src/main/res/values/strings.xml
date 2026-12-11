@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Аптечка</string>
+    <string name="toolbar_subtitle">Сочетания и напоминания</string>
+    <string name="screen_main_title">Мои препараты</string>
+    <string name="screen_detail_title">Препарат</string>
+
+    <string name="risk_card_title">Проверка совместимости</string>
+    <string name="risk_card_subtitle_empty">Добавьте препараты — проверим опасные сочетания</string>
+    <string name="risk_card_subtitle_ok">Опасных сочетаний не найдено</string>
+    <string name="risk_card_subtitle_risk">Найдено сочетаний: %1$d</string>
+    <string name="risk_card_medicines">Проверено препаратов: %1$d</string>
+    <string name="risk_card_counts">Высокий: %1$d · Умеренный: %2$d · Низкий: %3$d</string>
+    <string name="risk_disclaimer">Справочная проверка по действующим веществам. Не заменяет консультацию врача.</string>
+    <string name="risk_no_data">Нет данных для проверки</string>
+
+    <string name="severity_high">Высокий риск</string>
+    <string name="severity_moderate">Умеренный риск</string>
+    <string name="severity_low">Низкий риск</string>
+    <string name="severity_none">Без конфликтов</string>
+    <string name="severity_high_short">Высокий</string>
+    <string name="severity_moderate_short">Умеренный</string>
+    <string name="severity_low_short">Низкий</string>
+    <string name="severity_none_short">Нет</string>
+    <string name="badge_risk">%1$s · %2$d</string>
+    <string name="badge_no_conflicts">Нет конфликтов</string>
+
+    <string name="next_intake_title">Ближайший приём</string>
+    <string name="next_intake_none">Приёмы не запланированы</string>
+    <string name="next_intake_value">%1$s · %2$s</string>
+    <string name="next_intake_count">Запланировано приёмов: %1$d</string>
+
+    <string name="empty_title">Пока нет препаратов</string>
+    <string name="empty_message">Добавьте лекарство и укажите действующие вещества. Приложение проверит опасные сочетания и напомнит о приёме.</string>
+    <string name="empty_add">Добавить препарат</string>
+    <string name="empty_demo">Загрузить пример</string>
+    <string name="demo_loaded">Пример загружен: 6 препаратов и 5 напоминаний</string>
+
+    <string name="add_medicine">Добавить препарат</string>
+    <string name="edit_medicine">Изменить препарат</string>
+    <string name="delete_medicine">Удалить препарат</string>
+    <string name="medicine_name">Название</string>
+    <string name="medicine_form">Форма выпуска</string>
+    <string name="medicine_dosage">Дозировка</string>
+    <string name="medicine_substances">Действующие вещества</string>
+    <string name="medicine_substances_hint">Можно выбрать несколько</string>
+    <string name="medicine_substances_empty">Вещества не указаны</string>
+    <string name="medicine_meta">%1$s · %2$s</string>
+    <string name="medicine_name_required">Введите название</string>
+    <string name="medicine_substances_required">Выберите хотя бы одно вещество</string>
+    <string name="medicine_form_default">таблетки</string>
+    <string name="medicine_dosage_default">по назначению</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete">Удалить</string>
+    <string name="edit">Изменить</string>
+    <string name="medicine_saved">Препарат сохранён</string>
+    <string name="medicine_added">Препарат добавлен</string>
+    <string name="medicine_deleted">Препарат удалён</string>
+    <string name="medicine_delete_title">Удалить «%1$s»?</string>
+    <string name="medicine_delete_message">Вместе с препаратом удалятся все его приёмы и напоминания. Это действие нельзя отменить.</string>
+    <string name="medicine_not_found">Препарат не найден</string>
+
+    <string name="intakes_title">Приёмы</string>
+    <string name="intake_add">Добавить приём</string>
+    <string name="intake_empty">Приёмов пока нет. Добавьте время — напоминание переживёт перезагрузку устройства.</string>
+    <string name="intake_planned">Запланировано</string>
+    <string name="intake_taken">Принято</string>
+    <string name="intake_skipped">Пропущено</string>
+    <string name="intake_overdue">Просрочено</string>
+    <string name="intake_mark_taken">Принять</string>
+    <string name="intake_taken_at">Принято в %1$s</string>
+    <string name="intake_dose">Дозировка: %1$s</string>
+    <string name="intake_added">Напоминание на %1$s запланировано</string>
+    <string name="intake_mark_taken_done">Отмечен приём: %1$s</string>
+    <string name="intake_delete_title">Удалить приём?</string>
+    <string name="intake_delete_message">Напоминание на %1$s будет отменено.</string>
+    <string name="intake_deleted">Приём удалён</string>
+    <string name="intake_time_title">Время приёма</string>
+    <string name="intake_reminder_hint">Напоминание придёт в выбранное время</string>
+    <string name="schedule_test">Тест уведомления (10 с)</string>
+    <string name="schedule_test_started">Тестовое уведомление придёт через 10 секунд</string>
+
+    <string name="conflicts_title">Опасные сочетания</string>
+    <string name="conflicts_empty">Для этого препарата конфликтов не найдено.</string>
+    <string name="conflict_pair">%1$s + %2$s</string>
+    <string name="conflict_disclaimer">Справочно. Не отменяйте назначения врача самостоятельно.</string>
+
+    <string name="notification_permission_title">Уведомления выключены</string>
+    <string name="notification_permission_message">Напоминания о приёме не будут приходить. Приложение продолжит работать и без них.</string>
+    <string name="notification_permission_allow">Разрешить</string>
+    <string name="notification_permission_settings">Настройки</string>
+    <string name="notification_permission_denied">Без уведомлений напоминания не покажутся, но приёмы сохранятся</string>
+
+    <string name="cd_add_medicine">Добавить препарат</string>
+    <string name="cd_more_actions">Действия с препаратом</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_delete_intake">Удалить приём</string>
+    <string name="cd_risk_icon">Индикатор риска</string>
+    <string name="cd_schedule_icon">Расписание</string>
+    <string name="meter_low">Низкий</string>
+    <string name="meter_moderate">Умеренный</string>
+    <string name="meter_high">Высокий</string>
+    <string name="meter_description">Шкала риска: %1$s</string>
+</resources>
