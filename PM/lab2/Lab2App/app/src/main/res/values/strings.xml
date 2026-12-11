@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">Доставка еды</string>
+    <string name="title_order">Оформление заказа</string>
+    <string name="subtitle_order">Заполните данные — мы сохраним черновик, даже если закрыть приложение.</string>
+
+    <string name="label_name">Имя получателя</string>
+    <string name="hint_name">Например: Иван Иванов</string>
+    <string name="label_phone">Телефон</string>
+    <string name="hint_phone">+7 900 000-00-00</string>
+    <string name="helper_phone">Формат: +7 900 000-00-00</string>
+    <string name="label_address">Адрес доставки</string>
+    <string name="hint_address">Улица, дом, квартира</string>
+    <string name="label_comment">Комментарий для курьера</string>
+    <string name="hint_comment">Код домофона, подъезд и т. п.</string>
+    <string name="label_promo">Промокод (необязательно)</string>
+    <string name="hint_promo">Например: FOOD10</string>
+    <string name="label_payment">Способ оплаты</string>
+
+    <string name="payment_cash">Наличными</string>
+    <string name="payment_card">Картой курьеру</string>
+    <string name="payment_online">Онлайн</string>
+
+    <string name="label_datetime">Дата и время доставки</string>
+    <string name="hint_datetime">Не выбрано</string>
+    <string name="helper_datetime">Выберите удобный слот доставки</string>
+    <string name="btn_pick_datetime">Выбрать дату и время</string>
+
+    <string name="btn_submit">Оформить заказ</string>
+    <string name="btn_clear">Очистить</string>
+    <string name="dialog_clear_title">Очистить форму?</string>
+    <string name="dialog_clear_message">Черновик и все поля будут удалены.</string>
+    <string name="btn_add_to_calendar">Добавить в календарь</string>
+
+    <string name="error_required_name">Введите имя</string>
+    <string name="error_phone">Введите телефон в формате +7 900 000-00-00</string>
+    <string name="error_address">Укажите адрес доставки</string>
+    <string name="error_datetime">Выберите дату и время доставки</string>
+    <string name="error_payment">Выберите способ оплаты</string>
+
+    <string name="dialog_title">Проверьте заказ</string>
+    <string name="dialog_confirm">Подтвердить</string>
+    <string name="dialog_back">Вернуться</string>
+
+    <string name="msg_saved_draft">Черновик сохранён</string>
+    <string name="msg_cleared">Форма очищена</string>
+    <string name="msg_submitted">Заказ оформлен! Черновик очищен.</string>
+
+    <string name="perm_notifications_title">Уведомления о заказе</string>
+    <string name="perm_notifications_rationale">Разрешите уведомления, чтобы получить подтверждение о доставке. Без разрешения заказ всё равно будет оформлен.</string>
+    <string name="perm_notifications_denied">Уведомления отключены. Вы сможете включить их позже в настройках.</string>
+    <string name="perm_notifications_granted">Уведомления включены.</string>
+    <string name="perm_allow">Разрешить</string>
+    <string name="perm_not_now">Не сейчас</string>
+
+    <string name="calendar_title">Доставка еды — заказ</string>
+    <string name="calendar_no_app">На устройстве нет приложения календаря</string>
+    <string name="calendar_added">Открыт календарь для сохранения события</string>
+
+    <string name="summary_name">Имя: %1$s</string>
+    <string name="summary_phone">Телефон: %1$s</string>
+    <string name="summary_address">Адрес: %1$s</string>
+    <string name="summary_comment">Комментарий: %1$s</string>
+    <string name="summary_promo">Промокод: %1$s</string>
+    <string name="summary_payment">Оплата: %1$s</string>
+    <string name="summary_datetime">Доставка: %1$s</string>
+    <string name="summary_no_comment">нет</string>
+    <string name="summary_no_promo">не указан</string>
+</resources>

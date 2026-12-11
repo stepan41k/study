@@ -1,0 +1,9 @@
+<resources>
+    <color name="md_theme_primary">#2E7D32</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#C8E6C9</color>
+    <color name="md_theme_background">#F7FBF7</color>
+    <color name="md_theme_onBackground">#1A1C19</color>
+    <color name="md_theme_surface">#FFFFFF</color>
+    <color name="md_theme_outline">#6F7A6E</color>
+</resources>
