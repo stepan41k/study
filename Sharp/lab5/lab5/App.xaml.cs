@@ -1,12 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.Maui;
+using Microsoft.Maui.Controls;
 
-namespace lab5
+namespace lab5;
+
+public partial class App : Application
 {
-    internal class App
+    public App()
     {
+        InitializeComponent();
+        UserAppTheme = AppTheme.Light;
+    }
+
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        var window = new Window(new MainPage());
+#if WINDOWS
+        window.Title = "Гостиница «Причал»";
+        window.Width = 1280;
+        window.Height = 720;
+#endif
+        return window;
     }
 }
