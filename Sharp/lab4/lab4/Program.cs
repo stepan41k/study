@@ -4,12 +4,13 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
+using System.Net;
+using System.Net.Sockets;
 using System.Threading.Tasks;
 using HtmlAgilityPack;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
 
-// Псевдонимы для устранения конфликтов имён
 using JsonSerializer = Newtonsoft.Json.JsonSerializer;
 using JsonException = Newtonsoft.Json.JsonException;
 
@@ -95,7 +96,7 @@ namespace CatalogScraper
 
         public int TeamId { get; set; }
 
-        [Newtonsoft.Json.JsonIgnore] // <-- Вот здесь указать полное имя!
+        [Newtonsoft.Json.JsonIgnore]
         public Team? Team { get; set; }
     }
 
@@ -115,12 +116,10 @@ namespace CatalogScraper
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Уникальный индекс для исключения дубликатов
             modelBuilder.Entity<TeamSeason>()
                 .HasIndex(s => s.Code)
                 .IsUnique();
 
-            // Конвертация WinRate в число для SQLite
             modelBuilder.Entity<TeamSeason>()
                 .Property(s => s.Pct)
                 .HasConversion(
@@ -128,7 +127,6 @@ namespace CatalogScraper
                     v => new WinRate(v)
                 );
 
-            // Связь один-ко-многим
             modelBuilder.Entity<Team>()
                 .HasMany(t => t.Seasons)
                 .WithOne(s => s.Team)
@@ -143,7 +141,22 @@ namespace CatalogScraper
 
     internal class Program
     {
-        private static readonly HttpClient Http = new HttpClient
+        private static readonly HttpClient Http = new HttpClient(new SocketsHttpHandler
+        {
+            AllowAutoRedirect = true,
+            AutomaticDecompression = DecompressionMethods.All,
+            
+            ConnectCallback = async (context, cancellationToken) =>
+            {
+                var entry = await Dns.GetHostEntryAsync(context.DnsEndPoint.Host, AddressFamily.InterNetwork, cancellationToken);
+                var ip = entry.AddressList.FirstOrDefault(a => a.AddressFamily == AddressFamily.InterNetwork)
+                         ?? throw new InvalidOperationException("IPv4 адрес не найден");
+        
+                var socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
+                await socket.ConnectAsync(ip, context.DnsEndPoint.Port, cancellationToken);
+                return new NetworkStream(socket, ownsSocket: true);
+            }
+        })
         {
             Timeout = TimeSpan.FromSeconds(20)
         };
@@ -152,7 +165,10 @@ namespace CatalogScraper
 
         static async Task Main(string[] args)
         {
-            Http.DefaultRequestHeaders.UserAgent.ParseAdd("StudentCatalogScraper/1.0 (CourseWork)");
+            Http.DefaultRequestHeaders.Clear();
+                Http.DefaultRequestHeaders.Add("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36");
+                Http.DefaultRequestHeaders.Add("Accept", "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8");
+                Http.DefaultRequestHeaders.Add("Accept-Language", "en-US,en;q=0.9");
 
             await using (var db = new AppDbContext())
             {
@@ -163,7 +179,7 @@ namespace CatalogScraper
             while (!exit)
             {
                 Console.ForegroundColor = ConsoleColor.Cyan;
-                Console.WriteLine("\n================= МЕНЮ УПРАВЛЕНИЯ КАТАЛОГОМ =================");
+                Console.WriteLine("\n");
                 Console.ResetColor();
                 Console.WriteLine(" 1. Загрузить данные с сайта (онлайн, 3 страницы >= 75 записей)");
                 Console.WriteLine(" 2. Разобрать сохранённый файл HTML (офлайн, без сети)");
@@ -177,7 +193,6 @@ namespace CatalogScraper
                 Console.WriteLine("10. Экспорт данных в JSON");
                 Console.WriteLine("11. Импорт данных из JSON");
                 Console.WriteLine(" 0. Выход");
-                Console.Write("Выберите пункт: ");
 
                 string? choice = Console.ReadLine()?.Trim();
                 Console.WriteLine();
@@ -300,7 +315,7 @@ namespace CatalogScraper
                     var yearNode = row.SelectSingleNode("./td[@class='year']");
                     var winsNode = row.SelectSingleNode("./td[@class='wins']");
                     var lossesNode = row.SelectSingleNode("./td[@class='losses']");
-                    var pctNode = row.SelectSingleNode("./td[@class='pct']");
+                    var pctNode = row.SelectSingleNode("./td[contains(@class, 'pct')]");
                     var gfNode = row.SelectSingleNode("./td[@class='gf']");
                     var gaNode = row.SelectSingleNode("./td[@class='ga']");
 
@@ -371,8 +386,8 @@ namespace CatalogScraper
             query = sortChoice switch
             {
                 "2" => query.OrderByDescending(s => s.Wins),
-                "3" => query.OrderByDescending(s => s.Pct.Value),
-                _ => query.OrderByDescending(s => s.Year)
+               "3" => query.OrderByDescending(s => s.Pct),
+               _ => query.OrderByDescending(s => s.Year)
             };
 
             var items = await query.Take(100).ToListAsync();
@@ -443,24 +458,31 @@ namespace CatalogScraper
         private static async Task ShowParentSummaryAsync()
         {
             await using var db = new AppDbContext();
-
-            var summary = await db.Teams
+        
+            // 1. Загружаем команды вместе с сезонами из базы в память (SQL: SELECT с JOIN)
+            var teams = await db.Teams
+                .Include(t => t.Seasons)
+                .AsNoTracking()
+                .ToListAsync();
+        
+            if (teams.Count == 0)
+            {
+                Console.WriteLine("Данные отсутствуют. Сначала загрузите данные (пункт 1 или 2).");
+                return;
+            }
+        
+            // 2. Вычисляем агрегаты (Count, Average) в памяти через обычный LINQ to Objects
+            var summary = teams
                 .Select(t => new
                 {
                     t.Name,
                     Count = t.Seasons.Count,
-                    AvgWins = t.Seasons.Any() ? t.Seasons.Average(s => s.Wins) : 0.0,
-                    AvgWinRate = t.Seasons.Any() ? t.Seasons.Average(s => s.Pct.Value) : 0.0
+                    AvgWins = t.Seasons.Count > 0 ? t.Seasons.Average(s => s.Wins) : 0.0,
+                    AvgWinRate = t.Seasons.Count > 0 ? t.Seasons.Average(s => s.Pct.Value) : 0.0
                 })
                 .OrderByDescending(x => x.Count)
-                .ToListAsync();
-
-            if (summary.Count == 0)
-            {
-                Console.WriteLine("Данные отсутствуют.");
-                return;
-            }
-
+                .ToList();
+        
             Console.WriteLine($"\n{"Команда",-30} | {"Сезонов",-8} | {"Ср. побед",-10} | {"Ср. WinRate",-10}");
             Console.WriteLine(new string('-', 68));
             foreach (var item in summary)

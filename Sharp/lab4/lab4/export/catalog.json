@@ -1,0 +1,403 @@
+[
+  {
+    "Id": 1,
+    "Name": "Boston Bruins",
+    "Seasons": [
+      {
+        "Id": 1,
+        "Code": "Boston Bruins-1990",
+        "Year": 1990,
+        "Wins": 44,
+        "Losses": 24,
+        "GoalsFor": 299,
+        "GoalsAgainst": 264,
+        "Pct": "0.0%",
+        "TeamId": 1
+      },
+      {
+        "Id": 22,
+        "Code": "Boston Bruins-1991",
+        "Year": 1991,
+        "Wins": 36,
+        "Losses": 32,
+        "GoalsFor": 270,
+        "GoalsAgainst": 275,
+        "Pct": "0.0%",
+        "TeamId": 1
+      }
+    ]
+  },
+  {
+    "Id": 2,
+    "Name": "Buffalo Sabres",
+    "Seasons": [
+      {
+        "Id": 2,
+        "Code": "Buffalo Sabres-1990",
+        "Year": 1990,
+        "Wins": 31,
+        "Losses": 30,
+        "GoalsFor": 292,
+        "GoalsAgainst": 278,
+        "Pct": "0.0%",
+        "TeamId": 2
+      },
+      {
+        "Id": 23,
+        "Code": "Buffalo Sabres-1991",
+        "Year": 1991,
+        "Wins": 31,
+        "Losses": 37,
+        "GoalsFor": 289,
+        "GoalsAgainst": 299,
+        "Pct": "0.0%",
+        "TeamId": 2
+      }
+    ]
+  },
+  {
+    "Id": 3,
+    "Name": "Calgary Flames",
+    "Seasons": [
+      {
+        "Id": 3,
+        "Code": "Calgary Flames-1990",
+        "Year": 1990,
+        "Wins": 46,
+        "Losses": 26,
+        "GoalsFor": 344,
+        "GoalsAgainst": 263,
+        "Pct": "0.0%",
+        "TeamId": 3
+      },
+      {
+        "Id": 24,
+        "Code": "Calgary Flames-1991",
+        "Year": 1991,
+        "Wins": 31,
+        "Losses": 37,
+        "GoalsFor": 296,
+        "GoalsAgainst": 305,
+        "Pct": "0.0%",
+        "TeamId": 3
+      }
+    ]
+  },
+  {
+    "Id": 4,
+    "Name": "Chicago Blackhawks",
+    "Seasons": [
+      {
+        "Id": 4,
+        "Code": "Chicago Blackhawks-1990",
+        "Year": 1990,
+        "Wins": 49,
+        "Losses": 23,
+        "GoalsFor": 284,
+        "GoalsAgainst": 211,
+        "Pct": "0.0%",
+        "TeamId": 4
+      },
+      {
+        "Id": 25,
+        "Code": "Chicago Blackhawks-1991",
+        "Year": 1991,
+        "Wins": 36,
+        "Losses": 29,
+        "GoalsFor": 257,
+        "GoalsAgainst": 236,
+        "Pct": "0.0%",
+        "TeamId": 4
+      }
+    ]
+  },
+  {
+    "Id": 5,
+    "Name": "Detroit Red Wings",
+    "Seasons": [
+      {
+        "Id": 5,
+        "Code": "Detroit Red Wings-1990",
+        "Year": 1990,
+        "Wins": 34,
+        "Losses": 38,
+        "GoalsFor": 273,
+        "GoalsAgainst": 298,
+        "Pct": "0.0%",
+        "TeamId": 5
+      }
+    ]
+  },
+  {
+    "Id": 6,
+    "Name": "Edmonton Oilers",
+    "Seasons": [
+      {
+        "Id": 6,
+        "Code": "Edmonton Oilers-1990",
+        "Year": 1990,
+        "Wins": 37,
+        "Losses": 37,
+        "GoalsFor": 272,
+        "GoalsAgainst": 272,
+        "Pct": "0.0%",
+        "TeamId": 6
+      }
+    ]
+  },
+  {
+    "Id": 7,
+    "Name": "Hartford Whalers",
+    "Seasons": [
+      {
+        "Id": 7,
+        "Code": "Hartford Whalers-1990",
+        "Year": 1990,
+        "Wins": 31,
+        "Losses": 38,
+        "GoalsFor": 238,
+        "GoalsAgainst": 276,
+        "Pct": "0.0%",
+        "TeamId": 7
+      }
+    ]
+  },
+  {
+    "Id": 8,
+    "Name": "Los Angeles Kings",
+    "Seasons": [
+      {
+        "Id": 8,
+        "Code": "Los Angeles Kings-1990",
+        "Year": 1990,
+        "Wins": 46,
+        "Losses": 24,
+        "GoalsFor": 340,
+        "GoalsAgainst": 254,
+        "Pct": "0.0%",
+        "TeamId": 8
+      }
+    ]
+  },
+  {
+    "Id": 9,
+    "Name": "Minnesota North Stars",
+    "Seasons": [
+      {
+        "Id": 9,
+        "Code": "Minnesota North Stars-1990",
+        "Year": 1990,
+        "Wins": 27,
+        "Losses": 39,
+        "GoalsFor": 256,
+        "GoalsAgainst": 266,
+        "Pct": "0.0%",
+        "TeamId": 9
+      }
+    ]
+  },
+  {
+    "Id": 10,
+    "Name": "Montreal Canadiens",
+    "Seasons": [
+      {
+        "Id": 10,
+        "Code": "Montreal Canadiens-1990",
+        "Year": 1990,
+        "Wins": 39,
+        "Losses": 30,
+        "GoalsFor": 273,
+        "GoalsAgainst": 249,
+        "Pct": "0.0%",
+        "TeamId": 10
+      }
+    ]
+  },
+  {
+    "Id": 11,
+    "Name": "New Jersey Devils",
+    "Seasons": [
+      {
+        "Id": 11,
+        "Code": "New Jersey Devils-1990",
+        "Year": 1990,
+        "Wins": 32,
+        "Losses": 33,
+        "GoalsFor": 272,
+        "GoalsAgainst": 264,
+        "Pct": "0.0%",
+        "TeamId": 11
+      }
+    ]
+  },
+  {
+    "Id": 12,
+    "Name": "New York Islanders",
+    "Seasons": [
+      {
+        "Id": 12,
+        "Code": "New York Islanders-1990",
+        "Year": 1990,
+        "Wins": 25,
+        "Losses": 45,
+        "GoalsFor": 223,
+        "GoalsAgainst": 290,
+        "Pct": "0.0%",
+        "TeamId": 12
+      }
+    ]
+  },
+  {
+    "Id": 13,
+    "Name": "New York Rangers",
+    "Seasons": [
+      {
+        "Id": 13,
+        "Code": "New York Rangers-1990",
+        "Year": 1990,
+        "Wins": 36,
+        "Losses": 31,
+        "GoalsFor": 297,
+        "GoalsAgainst": 265,
+        "Pct": "0.0%",
+        "TeamId": 13
+      }
+    ]
+  },
+  {
+    "Id": 14,
+    "Name": "Philadelphia Flyers",
+    "Seasons": [
+      {
+        "Id": 14,
+        "Code": "Philadelphia Flyers-1990",
+        "Year": 1990,
+        "Wins": 33,
+        "Losses": 37,
+        "GoalsFor": 252,
+        "GoalsAgainst": 267,
+        "Pct": "0.0%",
+        "TeamId": 14
+      }
+    ]
+  },
+  {
+    "Id": 15,
+    "Name": "Pittsburgh Penguins",
+    "Seasons": [
+      {
+        "Id": 15,
+        "Code": "Pittsburgh Penguins-1990",
+        "Year": 1990,
+        "Wins": 41,
+        "Losses": 33,
+        "GoalsFor": 342,
+        "GoalsAgainst": 305,
+        "Pct": "0.0%",
+        "TeamId": 15
+      }
+    ]
+  },
+  {
+    "Id": 16,
+    "Name": "Quebec Nordiques",
+    "Seasons": [
+      {
+        "Id": 16,
+        "Code": "Quebec Nordiques-1990",
+        "Year": 1990,
+        "Wins": 16,
+        "Losses": 50,
+        "GoalsFor": 236,
+        "GoalsAgainst": 354,
+        "Pct": "0.0%",
+        "TeamId": 16
+      }
+    ]
+  },
+  {
+    "Id": 17,
+    "Name": "St. Louis Blues",
+    "Seasons": [
+      {
+        "Id": 17,
+        "Code": "St. Louis Blues-1990",
+        "Year": 1990,
+        "Wins": 47,
+        "Losses": 22,
+        "GoalsFor": 310,
+        "GoalsAgainst": 250,
+        "Pct": "0.0%",
+        "TeamId": 17
+      }
+    ]
+  },
+  {
+    "Id": 18,
+    "Name": "Toronto Maple Leafs",
+    "Seasons": [
+      {
+        "Id": 18,
+        "Code": "Toronto Maple Leafs-1990",
+        "Year": 1990,
+        "Wins": 23,
+        "Losses": 46,
+        "GoalsFor": 241,
+        "GoalsAgainst": 318,
+        "Pct": "0.0%",
+        "TeamId": 18
+      }
+    ]
+  },
+  {
+    "Id": 19,
+    "Name": "Vancouver Canucks",
+    "Seasons": [
+      {
+        "Id": 19,
+        "Code": "Vancouver Canucks-1990",
+        "Year": 1990,
+        "Wins": 28,
+        "Losses": 43,
+        "GoalsFor": 243,
+        "GoalsAgainst": 315,
+        "Pct": "0.0%",
+        "TeamId": 19
+      }
+    ]
+  },
+  {
+    "Id": 20,
+    "Name": "Washington Capitals",
+    "Seasons": [
+      {
+        "Id": 20,
+        "Code": "Washington Capitals-1990",
+        "Year": 1990,
+        "Wins": 37,
+        "Losses": 36,
+        "GoalsFor": 258,
+        "GoalsAgainst": 258,
+        "Pct": "0.0%",
+        "TeamId": 20
+      }
+    ]
+  },
+  {
+    "Id": 21,
+    "Name": "Winnipeg Jets",
+    "Seasons": [
+      {
+        "Id": 21,
+        "Code": "Winnipeg Jets-1990",
+        "Year": 1990,
+        "Wins": 26,
+        "Losses": 43,
+        "GoalsFor": 260,
+        "GoalsAgainst": 288,
+        "Pct": "0.0%",
+        "TeamId": 21
+      }
+    ]
+  }
+]
