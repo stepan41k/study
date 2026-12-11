@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Комнатные растения</string>
+    <string name="title_add_plant">Новое растение</string>
+    <string name="title_edit_plant">Редактировать растение</string>
+
+    <string name="empty_title">Каталог пока пуст</string>
+    <string name="empty_subtitle">Добавьте первое комнатное растение с фотографией и настройте график полива в календаре.</string>
+    <string name="btn_add_plant">Добавить растение</string>
+
+    <string name="view_mode_grid">Сетка</string>
+    <string name="view_mode_list">Список</string>
+    <string name="calendar_badge_label">Календарь</string>
+
+    <string name="hint_name">Название растения *</string>
+    <string name="hint_species">Вид / сорт (например, Monstera deliciosa)</string>
+    <string name="hint_light">Освещение (например, Яркий рассеянный свет)</string>
+    <string name="hint_watering_days">Интервал полива (дней)</string>
+    <string name="hint_watering_notes">Особенности полива (например, умеренный)</string>
+    <string name="hint_temperature">Температура (например, 18–24 °C)</string>
+    <string name="hint_notes">Заметки владельца</string>
+
+    <string name="btn_pick_gallery">Галерея</string>
+    <string name="btn_take_photo">Камера</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="compressed_size_fmt">Сжато в JPEG (1024 px, 80%%): %1$s</string>
+
+    <string name="error_name_required">Введите название растения</string>
+    <string name="error_watering_range">Укажите интервал от 1 до 365 дней</string>
+    <string name="error_camera_init">Не удалось открыть камеру: %1$s</string>
+    <string name="error_image_processing">Ошибка обработки фото: %1$s</string>
+    <string name="error_image_missing">Файл изображения не найден</string>
+
+    <string name="plant_saved">Растение сохранено</string>
+    <string name="plant_not_found">Запись не найдена</string>
+    <string name="plant_deleted_msg">«%1$s» удалено</string>
+    <string name="action_undo">Отменить</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_reset_zoom">Сбросить масштаб</string>
+
+    <string name="label_species">Вид</string>
+    <string name="label_light">Освещение</string>
+    <string name="label_watering">Полив</string>
+    <string name="label_temperature">Температура</string>
+    <string name="label_notes">Заметки владельца</string>
+    <string name="label_calendar_section">Напоминание о поливе (Календарь)</string>
+
+    <string name="photo_zoom_hint">Нажмите на фото для приближения жестами</string>
+    <string name="photo_zoom_hint_with_size">Нажмите на фото для приближения · %1$s</string>
+    <string name="viewer_hint">Сведите/разведите пальцы для зума · Двойное нажатие — приблизить</string>
+
+    <string name="calendar_status_inactive">Серия событий не создана. Планируемый интервал: каждые %1$d дн.</string>
+    <string name="calendar_status_active">Активно: полив каждые %1$d дн., напоминание за %2$d мин.\nПравило: %3$s (ID события: %4$d)</string>
+    <string name="calendar_permission_denied_banner">Доступ к календарю запрещён. Справочник работает полностью, но создание напоминаний в календаре отключено.</string>
+    <string name="calendar_permission_denied_msg">Разрешение на календарь не выдано. Вы можете включить его позже или пользоваться справочником без календаря.</string>
+
+    <string name="btn_schedule_watering">Запланировать полив</string>
+    <string name="btn_reschedule_watering">Обновить серию полива</string>
+    <string name="btn_remove_calendar">Удалить из календаря</string>
+    <string name="btn_grant_calendar_permission">Разрешить доступ к календарю</string>
+
+    <string name="calendar_no_writable_title">Нет доступного календаря</string>
+    <string name="calendar_no_writable_msg">На устройстве не найден календарь, доступный для записи (уровень доступа Contributor или выше).</string>
+    <string name="calendar_preview_title">Подтверждение серии событий</string>
+    <string name="select_calendar_title">Выберите календарь</string>
+    <string name="btn_choose_calendar_and_create">Выбрать календарь</string>
+    <string name="btn_create_series">Создать серию</string>
+    <string name="calendar_series_created">Повторяющееся событие добавлено в календарь</string>
+    <string name="calendar_series_error">Не удалось создать событие в календаре</string>
+    <string name="calendar_remove_title">Удалить событие из календаря?</string>
+    <string name="calendar_remove_msg">Вся серия напоминаний о поливе этого растения будет удалена из календаря.</string>
+    <string name="calendar_event_removed">Событие удалено из календаря</string>
+
+    <string name="delete_plant_title">Удалить растение?</string>
+    <string name="delete_plant_msg">Запись «%1$s», сохранённая фотография и связанное событие календаря будут удалены безвозвратно.</string>
+</resources>
