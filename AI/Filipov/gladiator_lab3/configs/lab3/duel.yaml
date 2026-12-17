@@ -1,0 +1,4 @@
+task: 2
+train_steps: 150000
+max_steps: 500
+arcade_collision: true

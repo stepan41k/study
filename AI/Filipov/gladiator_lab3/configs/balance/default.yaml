@@ -1,0 +1,94 @@
+task: 1
+opponent_model: null
+algorithm: PPO
+policy: MlpPolicy
+seed: 42
+max_steps: 400
+action_mode: compound
+arcade_collision: false
+task4_brute_delay_seconds: 0
+arena_radius: 7.0
+dt: 0.05
+player:
+  hp: 3.5
+  speed: 4.0
+  turn_speed: 3.6
+  stamina_regen: 0.25
+spear:
+  damage: 0.9
+  range: 1.9
+  arc: 0.55
+  cooldown: 0.95
+  cost: 0.19
+shield:
+  arc: 1.35
+  drain: 0.35
+  block_cost: 0.12
+  move_factor: 0.55
+  parry_stun: 0.6
+kick:
+  damage: 0.2
+  range: 1.4
+  arc: 2.1
+  cooldown: 1.2
+  cost: 0.22
+  stun: 0.8
+  knockback: 1.25
+  knockback_duration: 0.25
+  collision_stun: 0.55
+  collision_knockback: 0.75
+enemies:
+  swordsman:
+    hp: 2.4
+    speed: 3.3
+    damage: 0.75
+    range: 1.0
+    windup: 0.35
+    recovery: 0.45
+    stun_factor: 1.0
+    combo_chance: 0.45
+    combo_pause: 0.18
+    combo_windup: 0.27
+  spearman:
+    hp: 2.5
+    speed: 3.4
+    damage: 0.9
+    range: 2.4
+    min_range: 1.35
+    windup: 0.55
+    recovery: 0.65
+    stun_factor: 1.0
+    lunge_distance: 0.55
+  brute:
+    hp: 4.5
+    speed: 2.2
+    damage: 1.4
+    range: 1.2
+    windup: 0.85
+    recovery: 0.85
+    stun_factor: 0.4
+    slam_radius: 1.85
+    slam_windup_factor: 1.25
+reward:
+  survival_per_second: 0.0
+  damage_dealt: 0.12
+  kill: 1.0
+  successful_block: 0.0
+  parry_stun: 0.0
+  kick_stun: 0.0
+  enemy_collision: 0.0
+  damage_taken: 0.0
+  spear_miss: 0.0
+  stamina_waste: 0.0
+  death: -1.0
+  task_complete: 2.0
+ppo:
+  learning_rate: 0.0003
+  gamma: 0.99
+  ent_coef: 0.02
+  n_steps: 512
+  batch_size: 128
+  n_epochs: 4
+train_steps: 25000
+eval_episodes: 100
+resume_template: null
