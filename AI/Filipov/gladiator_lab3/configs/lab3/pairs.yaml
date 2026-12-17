@@ -1,0 +1,9 @@
+task: 3
+train_steps: 200000
+max_steps: 600
+arcade_collision: true
+player:
+  hp: 5.0
+enemies:
+  spearman:
+    recovery: 0.90

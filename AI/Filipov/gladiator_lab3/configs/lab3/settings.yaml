@@ -1,0 +1,20 @@
+reward:
+  survival_per_second: 0.0
+  damage_dealt: 0.12
+  kill: 1.0
+  successful_block: 0.0
+  parry_stun: 0.0
+  kick_stun: 0.0
+  enemy_collision: 0.0
+  damage_taken: 0.0
+  spear_miss: 0.0
+  stamina_waste: 0.0
+  death: -1.0
+  task_complete: 2.0
+ppo:
+  learning_rate: 0.0003
+  gamma: 0.99
+  ent_coef: 0.02
+  n_steps: 512
+  batch_size: 128
+  n_epochs: 4

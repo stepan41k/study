@@ -1,0 +1,8 @@
+gymnasium==1.0.0
+stable-baselines3==2.4.1
+torch==2.2.2+cpu
+numpy>=1.23,<2
+pygame>=2.5,<3
+PyYAML>=6,<7
+tensorboard>=2.14,<3
+Pillow>=10,<13

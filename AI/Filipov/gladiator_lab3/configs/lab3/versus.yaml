@@ -1,0 +1,5 @@
+task: 2
+opponent_model: assets/arena_champion.zip
+train_steps: 150000
+max_steps: 500
+arcade_collision: true
