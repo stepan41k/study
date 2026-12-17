@@ -13,7 +13,6 @@ public partial class V11ViewModel : ObservableObject
     private int _sentCounter = 0;
     private int _favoriteCounter = 0;
 
-    // Списки для чтения
     public ObservableCollection<Room> Items { get; }
     public List<Room> Featured { get; }
     public DateTime Today => DateTime.Today;
@@ -21,7 +20,6 @@ public partial class V11ViewModel : ObservableObject
     public List<string> Tags { get; } = new() { "#бассейн", "#завтрак", "#трансфер", "#парковка" };
     public List<BarItem> Bars { get; }
 
-    // Свойства с отслеживанием изменений
     [ObservableProperty]
     private string _selectedText = "Ничего не выбрано";
 
