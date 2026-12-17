@@ -12,12 +12,12 @@ public partial class MainPage : ContentPage
     {
         InitializeComponent();
 
-        // Дата заезда: минимальная дата – сегодня
+        // Дата заезда: минимальная дата – сегодняшняя
         CheckInDatePicker.MinimumDate = DateTime.Today;
         CheckInDatePicker.Date = DateTime.Today;
     }
 
-    // Переключение вкладок: виден только соответствующий раздел
+    // Переключение вкладок «Отель», «Номера», «Услуги»
     private void Tabs_CheckedChanged(object sender, CheckedChangedEventArgs e)
     {
         if (!e.Value) return;
@@ -33,10 +33,10 @@ public partial class MainPage : ContentPage
         NightsLabel.Text = ((int)Math.Round(e.NewValue)).ToString();
     }
 
-    // 13) Кнопка «Забронировать»
+    // 13) Кнопка «Забронировать» (с валидацией и подсчетом)
     private void BookButton_Clicked(object sender, EventArgs e)
     {
-        // Проверка пустого Entry с сообщением об ошибке
+        // Проверка пустого Entry
         if (string.IsNullOrWhiteSpace(GuestEntry.Text))
         {
             FormMessageLabel.TextColor = Colors.Red;
@@ -73,7 +73,7 @@ public partial class MainPage : ContentPage
         ChartStatusLabel.TextColor = Colors.DarkBlue;
     }
 
-    // Нажатие на столбик графика
+    // Нажатие на столбик графика загрузки
     private void Bar_Tapped(object sender, TappedEventArgs e)
     {
         if (e.Parameter is string value)
@@ -83,7 +83,7 @@ public partial class MainPage : ContentPage
         }
     }
 
-    // 14) Выбор в Picker
+    // 14) Выбор в Picker (Гостей)
     private void GuestsPicker_SelectedIndexChanged(object sender, EventArgs e)
     {
         if (GuestsPicker.SelectedIndex != -1)
@@ -102,7 +102,7 @@ public partial class MainPage : ContentPage
         }
     }
 
-    // 19) Slider: изменение размера шрифта
+    // 19) Slider: изменение размера шрифта описания
     private void FontSizeSlider_ValueChanged(object sender, ValueChangedEventArgs e)
     {
         int size = (int)Math.Round(e.NewValue);
@@ -110,7 +110,7 @@ public partial class MainPage : ContentPage
         BeachDescLabel.FontSize = size;
     }
 
-    // 20) Editor: подсчет символов (MaxLength 200)
+    // 20) Editor: подсчет символов
     private void FeedbackEditor_TextChanged(object sender, TextChangedEventArgs e)
     {
         int count = e.NewTextValue?.Length ?? 0;

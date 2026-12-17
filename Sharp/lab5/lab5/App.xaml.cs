@@ -9,16 +9,15 @@ public partial class App : Application
     {
         InitializeComponent();
         UserAppTheme = AppTheme.Light;
+        MainPage = new MainPage();
     }
 
     protected override Window CreateWindow(IActivationState? activationState)
     {
-        var window = new Window(new MainPage());
-#if WINDOWS
+        var window = base.CreateWindow(activationState);
         window.Title = "Гостиница «Причал»";
         window.Width = 1280;
         window.Height = 720;
-#endif
         return window;
     }
 }
